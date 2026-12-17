@@ -52,7 +52,7 @@ button {
 }
 
 button:hover {
-  background: #987b53;
+  background: #fa1d1d;
 }
 </style>
 </head>
@@ -64,11 +64,11 @@ button:hover {
   <p>新年快樂~ 趕快來開啟新年祝福吧!!</p>
 
   <div id="blessing">
-    願你每日都幸福
+    幸福快遞📦
   </div>
 
   <button onclick="drawBlessing()">
-    開啟快遞
+    領取幸福
   </button>
 </div>
 
@@ -76,29 +76,30 @@ button:hover {
 
 // 祝福語放在這裡
 const blessings = [
-  "言行一致，言如其行，行如其言。",
-  "對別人溫柔時，不知不覺，就能去除自己的習氣與任性。",
-  "如果不想留下任何遺憾，就要珍惜每一個當下，盡最大的心意。",
-  "用一份幸福的感受召喚更多的幸福，這就是邁向世界和平的第一步。",
   "自己盡力而為的心,最能與佛連結相通。一切考驗都能克服,即時把握現在",
   "讓人悟道的是話語,讓人迷惑的也是話語。",
-  "「從自己與身邊的人，心靈互相溝通開始，就能夠促成世界和平」。",
-  "自己盡力而為的心，最能與佛連結相通。",
-  "一切考驗都能克服，即時把握現在～",
-  "善惡好壞  萬事萬物，都蘊含著培育自己成為大菩薩，圓滿指導者的大慈大悲。",
-  "假若一個人內心充滿希望，那股力量便能鼓舞千萬人。",
-  "為所有生命創造充滿希望的未來。",
-  "充實的人生是能讓自己處於豐盈的心態。",
-  "關懷身邊所有一切，並且從那裏開始努力，就是貢獻的開始。",
-  "不要等遭遇了痛苦，才知道感謝的心不夠，而是要在日常生活中，不斷地對祖先以及周圍的人心懷感激。"
+  
 ];
+// 依序顯示的計數器
+let currentBlessingIndex = 0;
+
+// 去除清單中重複的祝福語
+const uniqueBlessings = [...new Set(blessings)];
 
 // 抽籤功能
 function drawBlessing() {
-  const randomIndex = Math.floor(Math.random() * blessings.length);
 
+  // 如果全部祝福語都看完，就回到第一則
+  if (currentBlessingIndex >= uniqueBlessings.length) {
+    currentBlessingIndex = 0;
+  }
+
+  // 顯示目前順序的祝福語
   document.getElementById("blessing").innerText =
-    blessings[randomIndex];
+    uniqueBlessings[currentBlessingIndex];
+
+  // 前進到下一則
+  currentBlessingIndex++;
 }
 
 </script>
