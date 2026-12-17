@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新年禮物</title>
+
+<style>
+body {
+  font-family: "Noto Sans TC", sans-serif;
+  background: #f7f2e8;
+  text-align: center;
+  padding: 30px 20px;
+  color: #655744;
+}
+
+.card {
+  max-width: 450px;
+  margin: auto;
+  background: #fffdf8;
+  padding: 35px 25px;
+  border-radius: 25px;
+  box-shadow: 0 5px 20px #00000010;
+}
+
+h1 {
+  color: #a68b60;
+}
+
+#blessing {
+  margin: 35px 0;
+  padding: 25px;
+  background: #f5eee1;
+  border-radius: 18px;
+  font-size: 22px;
+  line-height: 1.8;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button {
+  border: none;
+  background: #b69a70;
+  color: white;
+  font-size: 18px;
+  padding: 15px 35px;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #987b53;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>📨 新年禮物 📨</h1>
+  <p>新年快樂~ 趕快來開啟新年祝福吧!!</p>
+
+  <div id="blessing">
+    願你每日都幸福
+  </div>
+
+  <button onclick="drawBlessing()">
+    開啟快遞
+  </button>
+</div>
+
+<script>
+
+// 祝福語放在這裡
+const blessings = [
+  "言行一致，言如其行，行如其言。",
+  "對別人溫柔時，不知不覺，就能去除自己的習氣與任性。",
+  "如果不想留下任何遺憾，就要珍惜每一個當下，盡最大的心意。",
+  "用一份幸福的感受召喚更多的幸福，這就是邁向世界和平的第一步。",
+  "自己盡力而為的心,最能與佛連結相通。一切考驗都能克服,即時把握現在",
+  "讓人悟道的是話語,讓人迷惑的也是話語。",
+  "「從自己與身邊的人，心靈互相溝通開始，就能夠促成世界和平」。",
+  "自己盡力而為的心，最能與佛連結相通。",
+  "一切考驗都能克服，即時把握現在～",
+  "善惡好壞  萬事萬物，都蘊含著培育自己成為大菩薩，圓滿指導者的大慈大悲。",
+  "假若一個人內心充滿希望，那股力量便能鼓舞千萬人。",
+  "為所有生命創造充滿希望的未來。",
+  "充實的人生是能讓自己處於豐盈的心態。",
+  "關懷身邊所有一切，並且從那裏開始努力，就是貢獻的開始。",
+  "不要等遭遇了痛苦，才知道感謝的心不夠，而是要在日常生活中，不斷地對祖先以及周圍的人心懷感激。"
+];
+
+// 抽籤功能
+function drawBlessing() {
+  const randomIndex = Math.floor(Math.random() * blessings.length);
+
+  document.getElementById("blessing").innerText =
+    blessings[randomIndex];
+}
+
+</script>
+
+</body>
+</html>
